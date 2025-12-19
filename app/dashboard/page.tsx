@@ -13,11 +13,12 @@ import { useTaskUpdates } from '@/hooks/useTaskUpdates';
 
 const fetcher = () => 
   dashboardAPI.getDashboard().then(res => {
+    console.log("****",res.data.data.summary);
     return {
       assignedTasks: res.data.data?.assignedTasks || [],
       createdTasks: res.data.data?.createdTasks || [],
       overdueTasks: res.data.data?.overdueTasks || [],
-      summary: res.data.data?.summary || { assignedCount: 0, createdCount: 0, overdueCount: 0 }
+      summary: res.data.data?.summary || { assignedCount: 0, createdCount: 0, overdueCount: 0, urgentCount: 0}
     };
   });
 

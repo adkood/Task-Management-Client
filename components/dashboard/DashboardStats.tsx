@@ -6,6 +6,7 @@ interface DashboardStatsProps {
     assignedCount: number;
     createdCount: number;
     overdueCount: number;
+    urgentCount: number;
   };
 }
 
@@ -34,7 +35,7 @@ export default function DashboardStats({ summary }: DashboardStatsProps) {
     },
     {
       name: 'High Priority',
-      value: '0', // Will update this later with actual data
+      value: summary?.urgentCount || 0,
       icon: AlertTriangle,
       color: 'text-red-600',
       bgColor: 'bg-red-50',
