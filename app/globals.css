@@ -1,0 +1,42 @@
+/* app/globals.css - For Tailwind CSS v4 */
+@import 'tailwindcss';
+
+@theme {
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+  
+  --animate-in: in 0.5s ease-in-out;
+  --animate-fade-in: fade-in 0.5s ease-in-out;
+  --animate-slide-in-from-top-2: slide-in-from-top-2 0.5s ease-in-out;
+  
+  @keyframes in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slide-in-from-top-2 {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
