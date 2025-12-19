@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Bell, Check, CheckCircle, Clock, X } from 'lucide-react';
+import { Bell, CheckCircle, Clock, X } from 'lucide-react';
 import { useNotifications } from '@/hooks/useNotifications';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -29,6 +29,18 @@ export default function Notifications() {
         return `Task "${notification.payload.title}" updated`;
       default:
         return 'New notification';
+    }
+  };
+
+  const handleNotificationClick = (notificationId: string) => {
+    if (!notifications.find(n => n.id === notificationId)?.isRead) {
+      markAsRead(notificationId);
+    }
+  };
+
+  const handleMarkAllAsRead = () => {
+    if (unreadCount > 0) {
+      markAllAsRead();
     }
   };
 
@@ -59,14 +71,23 @@ export default function Notifications() {
             <div className="p-4 border-b border-gray-200">
               <div className="flex justify-between items-center">
                 <h3 className="font-semibold text-gray-900">Notifications</h3>
-                {unreadCount > 0 && (
+                <div className="flex items-center space-x-4">
+                  {unreadCount > 0 && (
+                    <button
+                      onClick={handleMarkAllAsRead}
+                      className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                    >
+                      Mark all as read
+                    </button>
+                  )}
                   <button
-                    onClick={markAllAsRead}
-                    className="text-sm text-blue-600 hover:text-blue-800"
+                    onClick={() => setIsOpen(false)}
+                    className="text-gray-400 hover:text-gray-600"
+                    title="Close"
                   >
-                    Mark all as read
+                    <X className="w-4 h-4" />
                   </button>
-                )}
+                </div>
               </div>
             </div>
 
@@ -77,39 +98,44 @@ export default function Notifications() {
                   <p>No notifications</p>
                 </div>
               ) : (
-                notifications.map((notification) => (
-                  <div
-                    key={notification.id}
-                    className={`p-4 border-b border-gray-100 hover:bg-gray-50 ${
-                      !notification.isRead ? 'bg-blue-50' : ''
-                    }`}
-                  >
-                    <div className="flex items-start">
-                      <div className="flex-shrink-0 mr-3">
-                        {getNotificationIcon(notification.type)}
+                notifications.map((notification) => {
+                  const isUnread = !notification.isRead;
+                  
+                  return (
+                    <div
+                      key={notification.id}
+                      onClick={() => handleNotificationClick(notification.id)}
+                      className={`p-4 border-b border-gray-100 cursor-pointer transition-all duration-150 ${
+                        isUnread 
+                          ? 'bg-blue-50 hover:bg-blue-100' 
+                          : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      <div className="flex items-start">
+                        <div className="flex-shrink-0 mr-3">
+                          {getNotificationIcon(notification.type)}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-start justify-between">
+                            <p className={`text-sm font-medium ${
+                              isUnread ? 'text-gray-900' : 'text-gray-700'
+                            }`}>
+                              {getNotificationMessage(notification)}
+                            </p>
+                            {isUnread && (
+                              <span className="ml-2 inline-block w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-1"></span>
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-500 mt-1">
+                            {formatDistanceToNow(new Date(notification.createdAt), {
+                              addSuffix: true,
+                            })}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">
-                          {getNotificationMessage(notification)}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          {formatDistanceToNow(new Date(notification.createdAt), {
-                            addSuffix: true,
-                          })}
-                        </p>
-                      </div>
-                      {!notification.isRead && (
-                        <button
-                          onClick={() => markAsRead(notification.id)}
-                          className="ml-2 p-1 text-gray-400 hover:text-gray-600"
-                          title="Mark as read"
-                        >
-                          <Check className="w-4 h-4" />
-                        </button>
-                      )}
                     </div>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           </div>
