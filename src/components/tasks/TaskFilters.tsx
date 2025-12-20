@@ -1,4 +1,3 @@
-// components/tasks/TaskFilters.tsx
 'use client';
 
 import { Filter, X } from 'lucide-react';

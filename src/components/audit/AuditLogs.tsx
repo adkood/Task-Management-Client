@@ -10,7 +10,7 @@ interface Task {
 }
 
 interface Props {
-  tasks: Task[]; // tasks list for dropdown
+  tasks: Task[]; 
 }
 
 export default function AuditLogs({ tasks }: Props) {

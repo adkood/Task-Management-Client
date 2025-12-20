@@ -1,4 +1,3 @@
-// components/dashboard/DashboardStats.tsx
 import { Users, FileText, Clock, AlertTriangle } from 'lucide-react';
 
 interface DashboardStatsProps {

@@ -1,6 +1,5 @@
 import { authAPI, dashboardAPI, taskAPI, userAPI } from "@/lib/api";
 
-// utils/testAPI.ts
 export const testAPIStructure = async () => {
   try {
     console.log('Testing API response structure...');
@@ -21,8 +20,8 @@ export const testAPIStructure = async () => {
     const dashboardRes = await dashboardAPI.getDashboard();
     console.log('Dashboard response:', dashboardRes.data);
     
-    console.log('✅ All API calls successful with new structure');
+    console.log('All API calls successful with new structure');
   } catch (error) {
-    console.error('❌ API test failed:', error);
+    console.error('API test failed:', error);
   }
 };

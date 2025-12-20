@@ -1,4 +1,3 @@
-// lib/toast.ts
 import { toast } from 'sonner';
 
 // Success toast
@@ -53,7 +52,7 @@ export const toastWarning = (
   });
 };
 
-// Loading toast (returns dismiss function)
+// Loading toast 
 export const toastLoading = (
   message: string,
   description?: string
@@ -64,7 +63,7 @@ export const toastLoading = (
   });
 };
 
-// Promise toast (for async operations)
+// Promise toast 
 export const toastPromise = (
   promise: Promise<any>,
   loading: string,

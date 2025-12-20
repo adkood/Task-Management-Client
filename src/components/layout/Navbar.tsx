@@ -1,4 +1,3 @@
-// components/layout/Navbar.tsx
 'use client';
 
 import { useState } from 'react';
@@ -49,7 +48,6 @@ export default function Navbar() {
     <nav className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
-          {/* Left side - Logo and Navigation */}
           <div className="flex items-center">
             <div className="flex-shrink-0 flex items-center">
               <Link 
@@ -60,7 +58,6 @@ export default function Navbar() {
               </Link>
             </div>
             
-            {/* Desktop Navigation */}
             <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
               {navItems.map((item) => (
                 <Link
@@ -79,14 +76,11 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right side - User info and actions */}
           <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-4">
-            {/* Notifications */}
             <div className="relative">
               <Notifications />
             </div>
 
-            {/* User dropdown */}
             <div className="flex items-center space-x-3">
               <div className="text-right">
                 <p className="text-sm font-medium text-gray-900">{user.name}</p>
@@ -109,7 +103,6 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <div className="flex items-center sm:hidden space-x-2">
-            {/* Mobile Notifications */}
             <div className="relative">
               <Notifications />
             </div>
@@ -128,7 +121,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isMenuOpen && (
         <div className="sm:hidden border-t">
           <div className="pt-2 pb-3 space-y-1">

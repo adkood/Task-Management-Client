@@ -1,4 +1,3 @@
-// components/SocketStatus.tsx
 'use client';
 
 import { useSocketContext } from '@/context/SocketContext';

@@ -1,4 +1,3 @@
-// app/dashboard/page.tsx
 'use client';
 
 import { useState } from 'react';
@@ -61,12 +60,9 @@ function DashboardContent() {
         <p className="text-gray-600 mt-2">Overview of your tasks and activities</p>
       </div>
 
-      {/* Stats Cards */}
       <DashboardStats summary={data?.summary} />
 
-      {/* Task Sections */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Assigned Tasks */}
         <div className="bg-white rounded-lg shadow border">
           <div className="p-6 border-b">
             <h2 className="text-lg font-semibold text-gray-900">Assigned to Me</h2>
@@ -100,7 +96,6 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* Overdue Tasks */}
         <div className="bg-white rounded-lg shadow border">
           <div className="p-6 border-b">
             <h2 className="text-lg font-semibold text-gray-900">Overdue Tasks</h2>

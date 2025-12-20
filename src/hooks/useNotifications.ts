@@ -1,8 +1,7 @@
-// hooks/useNotifications.ts
 import { useState, useEffect } from 'react';
 import { useSocketContext } from '@/context/SocketContext';
 import { notificationAPI } from '@/lib/api';
-import { Notification as NotificationType } from '@/types'; // Rename import
+import { Notification as NotificationType } from '@/types'; 
 
 export const useNotifications = () => {
   const [notifications, setNotifications] = useState<NotificationType[]>([]);
@@ -58,7 +57,7 @@ export const useNotifications = () => {
       setNotifications(prev => [notification, ...prev]);
       setUnreadCount(prev => prev + 1);
       
-      // Show browser notification if permitted
+      // Showing browser notification if permitted
       if ('Notification' in window && window.Notification.permission === 'granted') {
         new window.Notification('Task Manager', {
           body: `New notification: ${notification.type}`,
@@ -74,7 +73,6 @@ export const useNotifications = () => {
     };
   }, [isConnected, subscribe, unsubscribe]);
 
-  // Request notification permission
   useEffect(() => {
     if ('Notification' in window && window.Notification.permission === 'default') {
       window.Notification.requestPermission();

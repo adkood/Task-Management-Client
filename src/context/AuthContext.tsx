@@ -1,4 +1,3 @@
-// context/AuthContext.tsx
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
@@ -36,14 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error: any) {
       console.error('AuthContext: Error loading user', error);
 
-      // 🔧 IMPORTANT CHANGE: Specifically handle a 401 status code
-      // A 401 is normal for users who aren't logged in yet.
       if (error.response?.status === 401) {
         console.log('AuthContext: User is not authenticated (401). This is normal.');
-        // Set user to null and continue. Do NOT re-throw the error.
         setUser(null);
       } else {
-        // For any other network or server error, log it but still set user to null.
         setUser(null);
       }
     } finally {
@@ -52,10 +47,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Add this proper refreshUser function
   const refreshUser = async () => {
     console.log('AuthContext: refreshUser called - forcing reload');
-    setLoading(true); // Set loading to true to trigger UI update
+    setLoading(true); 
     await loadUser();
   };
 

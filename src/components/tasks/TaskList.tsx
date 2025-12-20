@@ -1,4 +1,3 @@
-// components/tasks/TaskList.tsx
 import { Task } from '@/types';
 import TaskCard from './TaskCard';
 

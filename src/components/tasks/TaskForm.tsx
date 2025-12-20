@@ -1,7 +1,6 @@
-// components/tasks/TaskForm.tsx (Simplify by removing user fetching)
 'use client';
 
-import { useState } from 'react'; // Remove useEffect
+import { useState } from 'react'; 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -25,7 +24,7 @@ interface TaskFormProps {
   task?: Task;
   onSubmit: (data: TaskFormData) => Promise<void>;
   onCancel: () => void;
-  users: User[]; // This is now required
+  users: User[]; 
 }
 
 export default function TaskForm({ task, onSubmit, onCancel, users }: TaskFormProps) {
