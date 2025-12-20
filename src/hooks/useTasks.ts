@@ -13,7 +13,7 @@ export const useTasks = () => {
   const { data, error, isLoading } = useSWR(key, fetcher);
 
   return {
-    tasks: data?.tasks || [],
+    tasks: data?.data?.tasks || [],
     isLoading,
     isError: error,
   };
