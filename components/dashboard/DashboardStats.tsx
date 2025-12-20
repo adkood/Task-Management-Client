@@ -34,7 +34,7 @@ export default function DashboardStats({ summary }: DashboardStatsProps) {
       bgColor: 'bg-yellow-50',
     },
     {
-      name: 'High Priority',
+      name: 'Critical Tasks',
       value: summary?.urgentCount || 0,
       icon: AlertTriangle,
       color: 'text-red-600',
