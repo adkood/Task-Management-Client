@@ -23,8 +23,8 @@ export const useAuditLogs = (
   });
 
   return {
-    logs: data?.logs || [],
-    pagination: data?.pagination,
+    logs: data?.data?.logs || [],
+    pagination: data?.data?.pagination,
     isLoading,
     isError: error,
   };
