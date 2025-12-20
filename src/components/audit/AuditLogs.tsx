@@ -74,6 +74,10 @@ export default function AuditLogs({ tasks }: Props) {
                 <span className="font-medium text-green-600">
                   {log.newStatus}
                 </span>
+                for task id:{" "}
+                <span className="font-medium text-green-600">
+                  {log.taskId}
+                </span>
               </p>
               <p className="text-xs text-gray-400 mt-1">
                 {new Date(log.createdAt).toLocaleString()}
