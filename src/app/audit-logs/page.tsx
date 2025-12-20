@@ -1,6 +1,8 @@
 "use client";
 
 import AuditLogs from "@/components/audit/AuditLogs";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import Navbar from "@/components/layout/Navbar";
 import { useTasks } from "@/hooks/useTasks";
 
 export default function TaskAuditPage() {
@@ -15,8 +17,11 @@ export default function TaskAuditPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto mt-6">
-      <AuditLogs tasks={tasks} />
-    </div>
+    <ProtectedRoute>
+      <div className="max-w-4xl mx-auto mt-6">
+        <Navbar />
+        <AuditLogs tasks={tasks} />
+      </div>
+    </ProtectedRoute>
   );
 }

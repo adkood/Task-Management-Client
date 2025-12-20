@@ -1,24 +1,30 @@
-import useSWR from 'swr';
-import { auditAPI } from '@/lib/api';
+import useSWR from "swr";
+import api from "@/lib/api";
 
-const fetcher = (url: string, params: any) =>
-  auditAPI.getLogs(params).then(res => res.data);
+const fetcher = ([url, params]: [string, any]) =>
+  api.get(url, { params }).then(res => res.data);
 
 export const useAuditLogs = (
-selectedTaskId: string | undefined, page: number, p0: number, params?: {
-  taskId?: string;
-  page?: number;
-  limit?: number;
-}) => {
-  const { data, error, isLoading } = useSWR(
-    ['/audit/logs', params],
-    ([_, params]) => fetcher(_, params),
-    { keepPreviousData: true }
-  );
+  taskId?: string,
+  page: number = 1,
+  limit: number = 10
+) => {
+  const key: [string, any] = [
+    "/audit/logs",
+    {
+      taskId,
+      page,
+      limit,
+    },
+  ];
+
+  const { data, error, isLoading } = useSWR(key, fetcher, {
+    keepPreviousData: true,
+  });
 
   return {
-    logs: data?.data?.logs || [],
-    pagination: data?.data?.pagination,
+    logs: data?.logs || [],
+    pagination: data?.pagination,
     isLoading,
     isError: error,
   };
