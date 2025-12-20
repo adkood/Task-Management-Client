@@ -18,8 +18,8 @@ export default function TaskAuditPage() {
 
   return (
     <ProtectedRoute>
+      <Navbar />
       <div className="max-w-4xl mx-auto mt-6">
-        <Navbar />
         <AuditLogs tasks={tasks} />
       </div>
     </ProtectedRoute>
