@@ -1,4 +1,3 @@
-// lib/api.ts
 import axios from 'axios';
 
 const api = axios.create({
@@ -58,5 +57,22 @@ export const notificationAPI = {
   markAsRead: (id: string) => api.patch(`/notifications/${id}/read`),
   markAllRead: () => api.post('/notifications/read-all'),
 };
+
+// Audit Logs APIs
+export const auditAPI = {
+  getLogs: (params?: {
+    taskId?: string;
+    page?: number;
+    limit?: number;
+  }) =>
+    api.get('/audit/logs', {
+      params: {
+        ...params,
+        page: params?.page || 1,
+        limit: params?.limit || 10,
+      },
+    }),
+};
+
 
 export default api;

@@ -46,3 +46,16 @@ export interface DashboardData {
     overdueCount: number;
   };
 }
+
+export interface AuditLog {
+  id: string;
+  taskId: string;
+  action: string; 
+  oldValue?: string;
+  newValue?: string;
+  performedBy: {
+    id: string;
+    name: string;
+  };
+  createdAt: string;
+}
