@@ -1,10 +1,22 @@
-import AuditLogs from '@/components/audit/AuditLogs';
+"use client";
 
-export default function AuditLogsPage() {
+import AuditLogs from "@/components/audit/AuditLogs";
+import { useTasks } from "@/hooks/useTasks";
+
+export default function TaskAuditPage() {
+  const { tasks, isLoading } = useTasks();
+
+  if (isLoading) {
+    return (
+      <div className="max-w-4xl mx-auto mt-6 text-gray-500 text-sm">
+        Loading tasks...
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6">
-      <h1 className="text-xl font-semibold mb-4">Audit Logs</h1>
-      <AuditLogs />
+    <div className="max-w-4xl mx-auto mt-6">
+      <AuditLogs tasks={tasks} />
     </div>
   );
 }
